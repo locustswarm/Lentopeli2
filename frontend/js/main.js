@@ -11,3 +11,4 @@ function lähetä_viesti(saatuarvo = window.location.href) {
     });
 }
 lähetä_viesti();
+['pointerdown', 'keydown'].forEach(e => document.addEventListener(e, () => audi.play(), { once: true }));
