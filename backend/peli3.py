@@ -2,8 +2,6 @@
 
 import sqlYhteys
 import Oliot
-import requests
-from flask import Flask, send_from_directory, request, jsonify
 DBkursori=sqlYhteys.yhteys.cursor()
 #print(dir(Oliot))
 
@@ -33,25 +31,27 @@ def etsi_kayttaja(nykyKayttaja):
         player=Oliot.Player(player_name, player_id, player_hp, player_location, tuhotut_kentat, player_moneys, player_shotguns)
         player.tulosta_tiedot()
 
+    elif len(tulos1)!=0 and len(tulos2)==0:
+        print("no kayttaja")
 
 
 
+def luo_kayttaja(nykyKayttaja):
+    tuhotut_kentat=[]
+    sql_kysely1=f"SELECT gamertag FROM game;"
+    DBkursori.execute(sql_kysely1)
+    tulos1 = DBkursori.fetchall()
+    for nimi in tulos1:
+        if nimi[0]==nykyKayttaja:
+            print(nimi[0])
+            return "Käyttäjänimi on jo olemassa"
+    sql_kysely2=f"INSERT into game (co2_max, current_co2, gamertag, location, moneys, shotgun) VALUES ('100, 100, {nykyKayttaja}', 'EFHF', 0, 0);"
+    DBkursori.execute(sql_kysely2)
+    tulos2 = DBkursori.fetchall()
 
 
-app = Flask(__name__)
-@app.route("/")
-def sivusto():
-    return send_from_directory("../frontend", "paavalikko.html")
-
-
-
-kaytaja_haku=requests.get("https://api.chucknorris.io/jokes/random")
-nykyKayttaja = kaytaja_haku.json()
-
-
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
-
+nykyKayttaja="arsenicCatnip"
+print(luo_kayttaja(nykyKayttaja))
 
 
 
