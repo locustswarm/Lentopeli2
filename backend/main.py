@@ -18,5 +18,9 @@ def viestimies():
             return jsonify(result=f"{imgdump.imglista()}")
         case "paavalikko.html":
             pass
+        case _:
+            print(['lähetysarvo'].split("/")[-1])
+            return jsonify(result="fsdfssfs")
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)

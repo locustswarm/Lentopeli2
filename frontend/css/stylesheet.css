@@ -1,0 +1,13 @@
+header {background-color: #838cba;
+        display: flex;
+        justify-content: space-between;}
+
+nav>ul {display:flex;
+    list-style-type: none;
+    gap:4rem;}
+
+li a {width:10rem;
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    list-style-type:none;}
