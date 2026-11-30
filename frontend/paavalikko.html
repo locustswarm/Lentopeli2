@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <title>Päävalikko</title>
-    <script src="js/main.js" defer></script>
     <script src="js/jquery-4.1.0.min.js" defer></script>
+    <script src="js/main.js" defer></script>
     <script src="js/paavalikko.js" defer></script>
 </head>
 <body>
+    <audio autoplay hidden id="audi" src='audio/paavalikko.mp3'type='audio/mpeg'></audio>
     <button id="uus-peli">Uusi peli</button>
     <button id="jatka-pelia">Jatka peliä</button>
+    <div id="vastausjuttu"></div>
     <a id="poistu" href="etusivu.html">
     <button>Poistu</button>
         </a>
