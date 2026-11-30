@@ -1,6 +1,8 @@
 
 from flask import Flask, send_from_directory, request, jsonify
 import controller.imgdump as imgdump
+import peli3
+import Oliot
 app = Flask(__name__, static_folder="../frontend", static_url_path="")
 @app.route("/")
 def sivusto():
@@ -17,9 +19,13 @@ def viestimies():
             print("hello!")
         case _:
             if data['lähetysarvo'].split("/")[-1][:2] == "L_":
-                pass
+                print("There was an attempt at creating")
+                #peli.luo_kayttaja
+
             if data['lähetysarvo'].split("/")[-1][:2] == "E_":
-                pass
+                print("There was an attempt at finding")
+                peli3.etsi_kayttaja(data['lähetysarvo'].split("/")[-1][2:])
+
             print(data['lähetysarvo'].split("/")[-1])
             return jsonify(result="found you!")
 
