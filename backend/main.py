@@ -3,12 +3,15 @@ from flask import Flask, send_from_directory, request, jsonify
 import controller.imgdump as imgdump
 import peli3
 import Oliot
+pelaajat_lista = dict()
 app = Flask(__name__, static_folder="../frontend", static_url_path="")
 @app.route("/")
 def sivusto():
     return send_from_directory("../frontend", "etusivu.html")
 @app.route('/viestikanava', methods=['POST'])
 def viestimies():
+    global löydetty_pelaaja
+    global pelaajat_lista
     data = request.get_json()
     match data['lähetysarvo'].split("/")[-1]:
         case "etusivu.html":
@@ -16,7 +19,17 @@ def viestimies():
         case "imgdump.html":
             return jsonify(result=f"{imgdump.imglista()}")
         case "paavalikko.html":
-            print("hello!")
+            return jsonify(result=data['lähetysarvo'].split("/")[-1])
+        case "vaihda.html":
+            return jsonify(result="")
+        case "tarkistus":
+            try:
+                if pelaajat_lista[request.remote_addr] == "":
+                    return jsonify(result="en tiedä kuka olet")
+                else:
+                    return jsonify(result=f"sinä olet{pelaajat_lista[request.remote_addr].nimi}")
+            except:
+                return jsonify(result="en tiedä kuka olet")
         case _:
             if data['lähetysarvo'].split("/")[-1][:2] == "L_":
                 print("There was an attempt at creating")
@@ -24,7 +37,11 @@ def viestimies():
 
             if data['lähetysarvo'].split("/")[-1][:2] == "E_":
                 print("There was an attempt at finding")
-                peli3.etsi_kayttaja(data['lähetysarvo'].split("/")[-1][2:])
+                print(data['lähetysarvo'].split("/")[-1][2:])
+                löydetty_pelaaja = peli3.etsi_kayttaja(data['lähetysarvo'].split("/")[-1][2:])
+                pelaajat_lista[request.remote_addr] = löydetty_pelaaja
+                print(pelaajat_lista)
+                return jsonify(result=löydetty_pelaaja.nimi)
 
             if data['lähetysarvo'].split("/")[-1][:2] == "G_":
                 #ei toimi vielä tarvii storagen
