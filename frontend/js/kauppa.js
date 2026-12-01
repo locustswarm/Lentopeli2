@@ -2,7 +2,7 @@
 
 const ostaKaupasta= document.querySelector("#osta")
 const poistuKaupasta = document.querySelector("#poistu")
-const kauppias = document.querySelector("#kauppias")
+const kauppias = document.querySelector("img")
 const valikko1 = document.querySelector("#valikko1")
 const valikko2 = document.querySelector("#valikko2")
 const takaisin = document.querySelector("#takaisin")
@@ -10,7 +10,7 @@ valikko2.style.display = "none"
 
 ostaKaupasta.addEventListener('click', function(){
     valikko1.style.display = "none"
-    valikko2.style.display = "block"
+    valikko2.style.display = "flex"
     kauppias.src = "./Image_dump/shopp_wizzord_placeholder_hold_gasol.png"
     takaisin.addEventListener('mouseover', function () {
         kauppias.src = "./Image_dump/shopp_wizzord_placeholder_light_gasol.png"
@@ -20,7 +20,7 @@ ostaKaupasta.addEventListener('click', function(){
     });
     takaisin.addEventListener('click', function () {
         kauppias.src = "./Image_dump/shopp_wizzord_placeholder.png"
-        valikko1.style.display = "block"
+        valikko1.style.display = "flex"
         valikko2.style.display = "none"
     });
 });
@@ -31,4 +31,8 @@ poistuKaupasta.addEventListener('mouseover', function () {
 
 poistuKaupasta.addEventListener('mouseout', function () {
     kauppias.src = "./Image_dump/shopp_wizzord_placeholder.png"
+});
+
+poistuKaupasta.addEventListener('click', function () {
+    window.location.href = "etusivu.html";
 });
