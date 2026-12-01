@@ -52,6 +52,8 @@ class Player:
         print(f"{self.nimi} menetti {hp_lost} pistettä polttoainetta")
 
     def saa_hp(self, hp_gained:int):
+        print(self, hp_gained)
+        print(self.hp)
         self.hp+=hp_gained
         print(f"sait {hp_gained} pistettä polttoainetta")
 

@@ -41,7 +41,6 @@ poistuKaupasta.addEventListener('click', function () {
 ostaPolttoainetta.addEventListener('click', async function () {
     try {
         lähetä_viesti("G_"+ 5)
-        console.log("asdasd")
     } catch (e) {
         console.log(e)
     }
