@@ -4,6 +4,7 @@ function lähetä_viesti(saatuarvo = window.location.href) {
         data: JSON.stringify({'lähetysarvo': saatuarvo}),
         success: function (response) {
             document.getElementById('vastausjuttu').innerHTML = response.result;
+            console.log(response);
             return response.result;
         },
         error: function (error) {

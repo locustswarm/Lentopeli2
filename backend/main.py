@@ -3,6 +3,7 @@ from flask import Flask, send_from_directory, request, jsonify
 import controller.imgdump as imgdump
 import peli3
 import Oliot
+import random
 pelaajat_lista = dict()
 app = Flask(__name__, static_folder="../frontend", static_url_path="")
 @app.route("/")
@@ -22,7 +23,13 @@ def viestimies():
         case "paavalikko.html":
             return jsonify(result=data['lähetysarvo'].split("/")[-1])
         case "vaihda.html":
-            return jsonify(result="")
+            try:
+                palautus = ""
+                for i in range(random.randint(1,12)):
+                        palautus += f"<button type='button' onclick=lähetä_viesti('MENE_{random.randint(1,999)}')>mene - {random.randint(1,999)}</button>"
+                return jsonify(result=f"sinä olet paikassa {pelaajat_lista[request.remote_addr].sijainti}.<br>sinun nimi on {pelaajat_lista[request.remote_addr].nimi}." + palautus)
+            except Exception:
+                return jsonify(result="kill yourself")
         case "tarkistus":
             try:
                 if pelaajat_lista[request.remote_addr] == "":
@@ -52,6 +59,9 @@ def viestimies():
                 currentUser = peli3.etsi_kayttaja(pelaajat_lista[request.remote_addr].nimi)
                 Oliot.Player.saa_hp(currentUser,int(data['lähetysarvo'].split("/")[-1][2:]))
 
+            if data['lähetysarvo'].split("/")[-1][:5] == "MENE_":
+                print(f"yritettiiin mennä mestaan{data['lähetysarvo'].split("/")[-1]}")
+                return jsonify(result=f"yritettiiin mennä mestaan{data['lähetysarvo'].split("/")[-1]}")
             print(data['lähetysarvo'].split("/")[-1])
             return jsonify(result="found you!")
 
