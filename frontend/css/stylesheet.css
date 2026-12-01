@@ -50,3 +50,36 @@ li a {width:10rem;
 .kauppa{
     margin: auto;
 }
+
+#bossi-dialogi {
+    width: 314px;
+    display: grid;
+    margin: auto;
+    justify-content: center;
+}
+
+#bossi-dialogi p {
+    font-size: 1.5rem;
+    text-align: center;
+    margin: 0;
+    height: 0.5rem;
+    height: 2.5rem;
+    width: 314px;
+}
+
+.ksp {
+    margin: 0;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.ksp button {
+    justify-content: center;
+    width: 50%;
+    height: 19rem;
+    font-size: 6rem;
+}
+
+.bossfight {
+    margin: 0;
+}
