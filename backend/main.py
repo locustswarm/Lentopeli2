@@ -26,6 +26,10 @@ def viestimies():
                 print("There was an attempt at finding")
                 peli3.etsi_kayttaja(data['lähetysarvo'].split("/")[-1][2:])
 
+            if data['lähetysarvo'].split("/")[-1][:2] == "G_":
+                #ei toimi vielä tarvii storagen
+                Oliot.Player.saa_hp(int(data['lähetysarvo'].split("/")[-1][2:]))
+
             print(data['lähetysarvo'].split("/")[-1])
             return jsonify(result="found you!")
 

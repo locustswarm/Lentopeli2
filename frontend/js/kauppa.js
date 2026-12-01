@@ -5,6 +5,7 @@ const poistuKaupasta = document.querySelector("#poistu")
 const kauppias = document.querySelector("img")
 const valikko1 = document.querySelector("#valikko1")
 const valikko2 = document.querySelector("#valikko2")
+const ostaPolttoainetta = document.querySelector("#polttoaine")
 const takaisin = document.querySelector("#takaisin")
 valikko2.style.display = "none"
 
@@ -35,4 +36,13 @@ poistuKaupasta.addEventListener('mouseout', function () {
 
 poistuKaupasta.addEventListener('click', function () {
     window.location.href = "etusivu.html";
+});
+
+ostaPolttoainetta.addEventListener('click', async function () {
+    try {
+        lähetä_viesti("G_"+ 5)
+        console.log("asdasd")
+    } catch (e) {
+        console.log(e)
+    }
 });
