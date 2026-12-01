@@ -11,6 +11,7 @@ def sivusto():
 @app.route('/viestikanava', methods=['POST'])
 def viestimies():
     global löydetty_pelaaja
+    global luotu_pelaaja
     global pelaajat_lista
     data = request.get_json()
     match data['lähetysarvo'].split("/")[-1]:
@@ -33,7 +34,11 @@ def viestimies():
         case _:
             if data['lähetysarvo'].split("/")[-1][:2] == "L_":
                 print("There was an attempt at creating")
-                #peli.luo_kayttaja
+                luotu_pelaaja = peli3.luo_kayttaja(data['lähetysarvo'].split("/")[-1][2:])
+                print(luotu_pelaaja)
+                pelaajat_lista[request.remote_addr] = luotu_pelaaja
+                print(pelaajat_lista)
+                return jsonify(result=luotu_pelaaja.nimi)
 
             if data['lähetysarvo'].split("/")[-1][:2] == "E_":
                 print("There was an attempt at finding")
