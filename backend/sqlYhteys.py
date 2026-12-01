@@ -5,6 +5,6 @@ yhteys = mysql.connector.connect(
     port=3306,
     database='lentopeli_2',
     user='root',
-    password='Ihatesql123',
+    password='Rotting_dir?1984',
     autocommit=True
 )
