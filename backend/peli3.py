@@ -69,9 +69,10 @@ def luo_kayttaja(nykyKayttaja):
         player_shotguns=tulos3[0][6]
         player=Oliot.Player(player_name, player_id, player_hp, player_location, tuhotut_kentat, player_moneys, player_shotguns)
         player.tulosta_tiedot()
+        return player
 
-nykyKayttaja="Jyrki2"
-print(luo_kayttaja(nykyKayttaja))
+#nykyKayttaja="Jyrki2"
+#print(luo_kayttaja(nykyKayttaja))
 
 
 
