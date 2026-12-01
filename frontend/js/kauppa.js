@@ -7,6 +7,7 @@ const valikko1 = document.querySelector("#valikko1")
 const valikko2 = document.querySelector("#valikko2")
 const ostaPolttoainetta = document.querySelector("#polttoaine")
 const takaisin = document.querySelector("#takaisin")
+const ostoAudio = new Audio('./audio/kiitos.mp3')
 valikko2.style.display = "none"
 
 ostaKaupasta.addEventListener('click', function(){
@@ -44,4 +45,5 @@ ostaPolttoainetta.addEventListener('click', async function () {
     } catch (e) {
         console.log(e)
     }
+    ostoAudio.play()
 });
