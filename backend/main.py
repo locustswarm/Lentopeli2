@@ -16,7 +16,9 @@ def viestimies():
         case "imgdump.html":
             return jsonify(result=f"{imgdump.imglista()}")
         case "paavalikko.html":
-            print("hello!")
+            return jsonify(result=data['lähetysarvo'].split("/")[-1])
+        case "vaihda.html":
+            return jsonify(result="")
         case _:
             if data['lähetysarvo'].split("/")[-1][:2] == "L_":
                 print("There was an attempt at creating")
@@ -24,7 +26,10 @@ def viestimies():
 
             if data['lähetysarvo'].split("/")[-1][:2] == "E_":
                 print("There was an attempt at finding")
-                peli3.etsi_kayttaja(data['lähetysarvo'].split("/")[-1][2:])
+                print(data['lähetysarvo'].split("/")[-1][2:])
+                löydetty_pelaaja = peli3.etsi_kayttaja(data['lähetysarvo'].split("/")[-1][2:])
+                print(löydetty_pelaaja)
+                return jsonify(result=löydetty_pelaaja.nimi)
 
             print(data['lähetysarvo'].split("/")[-1])
             return jsonify(result="found you!")
