@@ -49,8 +49,8 @@ def viestimies():
                 return jsonify(result=löydetty_pelaaja.nimi)
 
             if data['lähetysarvo'].split("/")[-1][:2] == "G_":
-                print(pelaajat_lista[request.remote_addr].nimi)
-                Oliot.Player.saa_hp(pelaajat_lista[request.remote_addr].nimi,(data['lähetysarvo'].split("/")[-1][2:]))
+                currentUser = peli3.etsi_kayttaja(pelaajat_lista[request.remote_addr].nimi)
+                Oliot.Player.saa_hp(currentUser,int(data['lähetysarvo'].split("/")[-1][2:]))
 
             print(data['lähetysarvo'].split("/")[-1])
             return jsonify(result="found you!")

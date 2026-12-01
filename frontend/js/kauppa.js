@@ -40,7 +40,7 @@ poistuKaupasta.addEventListener('click', function () {
 
 ostaPolttoainetta.addEventListener('click', async function () {
     try {
-        lähetä_viesti("G_"+ 5)
+        lähetä_viesti('G_'+ 5)
     } catch (e) {
         console.log(e)
     }
