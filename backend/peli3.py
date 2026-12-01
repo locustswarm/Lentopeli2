@@ -15,9 +15,12 @@ def etsi_kayttaja(nykyKayttaja):
     sql_kysely2=f"SELECT airport_ident FROM airport_cleared, game where game_id=game.id and game.gamertag='{nykyKayttaja}';"
     DBkursori.execute(sql_kysely2)
     tulos2 = DBkursori.fetchall()
-
-    if len(tulos1)!=0 and len(tulos2)!=0:
-        #print(f"löydettiin käyttäjä: {tulos1[0][3]}")
+    print("tulos1")
+    print(tulos1)
+    print("tulos2")
+    print(tulos2)
+    if len(tulos1)!=0:
+        print(f"löydettiin käyttäjä: {tulos1[0][3]}")
         for icao in tulos2:
             print(icao[0])
             tuhotut_kentat.append(icao[0])
@@ -31,7 +34,7 @@ def etsi_kayttaja(nykyKayttaja):
         player=Oliot.Player(player_name, player_id, player_hp, player_location, tuhotut_kentat, player_moneys, player_shotguns)
         player.tulosta_tiedot()
 
-    elif len(tulos1)!=0 and len(tulos2)==0:
+    elif len(tulos1) == 0 and len(tulos2)==0:
         print("no kayttaja")
 
 
