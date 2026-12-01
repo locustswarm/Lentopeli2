@@ -33,7 +33,7 @@ def etsi_kayttaja(nykyKayttaja):
         player_shotguns=tulos1[0][6]
         player=Oliot.Player(player_name, player_id, player_hp, player_location, tuhotut_kentat, player_moneys, player_shotguns)
         player.tulosta_tiedot()
-
+        return player
     elif len(tulos1) == 0 and len(tulos2)==0:
         print("no kayttaja")
 
