@@ -58,6 +58,7 @@ def viestimies():
             if data['lähetysarvo'].split("/")[-1][:2] == "G_":
                 currentUser = peli3.etsi_kayttaja(pelaajat_lista[request.remote_addr].nimi)
                 Oliot.Player.saa_hp(currentUser,int(data['lähetysarvo'].split("/")[-1][2:]))
+                Oliot.Player.saa_rahaa(currentUser,-10)
 
             if data['lähetysarvo'].split("/")[-1][:5] == "MENE_":
                 print(f"yritettiiin mennä mestaan{data['lähetysarvo'].split("/")[-1]}")

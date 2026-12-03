@@ -25,8 +25,20 @@ li a {width:10rem;
     width: 100%;
 }
 #kauppias {
-    display: flex;
+    width: 314px;
+    display: grid;
+    margin: auto;
     justify-content: center;
+}
+
+#kauppias p {
+    background-color: white;
+    font-size: 1.5rem;
+    text-align: center;
+    margin: 0;
+    height: 0.5rem;
+    height: 2.5rem;
+    width: 314px;
 }
 
 .kauppa #valikko2 {
