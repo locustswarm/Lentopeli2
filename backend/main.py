@@ -21,7 +21,13 @@ def viestimies():
         case "imgdump.html":
             return jsonify(result=f"{imgdump.imglista()}")
         case "paavalikko.html":
-            return jsonify(result=data['lähetysarvo'].split("/")[-1])
+            try:
+                if pelaajat_lista[request.remote_addr] == "":
+                    return jsonify(result="et ole kirjautunut")
+                else:
+                    return jsonify(result=f"sinä olet kirjautunut sisään nimellä{pelaajat_lista[request.remote_addr].nimi}")
+            except Exception:
+                return jsonify(result="et ole kirjautunut")
         case "vaihda.html":
             try:
                 palautus = ""
@@ -29,7 +35,7 @@ def viestimies():
                         palautus += f"<button type='button' onclick=lähetä_viesti('MENE_{random.randint(1,999)}')>mene - {random.randint(1,999)}</button>"
                 return jsonify(result=f"sinä olet paikassa {pelaajat_lista[request.remote_addr].sijainti}.<br>sinun nimi on {pelaajat_lista[request.remote_addr].nimi}." + palautus)
             except Exception:
-                return jsonify(result="kill yourself")
+                return jsonify(result="et ole kirjautunut, mene kirjautumaan.")
         case "tarkistus":
             try:
                 if pelaajat_lista[request.remote_addr] == "":
