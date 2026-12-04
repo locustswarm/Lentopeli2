@@ -5,6 +5,9 @@ const bossi = document.querySelector("#bossi")
 const kivi = document.querySelector("#kivi")
 const sakset = document.querySelector("#sakset")
 const paperi = document.querySelector("#paperi")
+const kivikuva = document.querySelector("#kivi img")
+const saksikuva = document.querySelector("#sakset img")
+const paperikuva = document.querySelector("#paperi img")
 const currentBosshp = document.querySelector("#bosshp")
 let bossHp = 5
 
@@ -38,10 +41,34 @@ kivi.addEventListener('click', function () {
     lopputulos(0)
 });
 
+kivi.addEventListener('mouseover', function () {
+    kivikuva.src = "./Lentopeli_2_grafiikat/Chose_rock.png"
+});
+
+kivi.addEventListener('mouseout', function () {
+    kivikuva.src = "./Lentopeli_2_grafiikat/Choice_rock.png"
+});
+
 sakset.addEventListener('click', function () {
     lopputulos(2)
 });
 
+sakset.addEventListener('mouseover', function () {
+    saksikuva.src = "./Lentopeli_2_grafiikat/Chose_scissors.png"
+});
+
+sakset.addEventListener('mouseout', function () {
+    saksikuva.src = "./Lentopeli_2_grafiikat/Choice_scissors.png"
+});
+
 paperi.addEventListener('click', function () {
     lopputulos(1)
+});
+
+paperi.addEventListener('mouseover', function () {
+    paperikuva.src = "./Lentopeli_2_grafiikat/Chose_paper.png"
+});
+
+paperi.addEventListener('mouseout', function () {
+    paperikuva.src = "./Lentopeli_2_grafiikat/Choice_paper.png"
 });
