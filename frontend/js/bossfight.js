@@ -11,28 +11,41 @@ const paperikuva = document.querySelector("#paperi img")
 const currentBosshp = document.querySelector("#bosshp")
 let bossHp = 5
 
+bossdialogi.textContent='tämä on boss'
 function lopputulos(player_action) {
     let boss_action = Math.floor(Math.random() * 3);
     var lopputulos = (boss_action - player_action + 3) % 3
     console.log(`lopputulos ${lopputulos}`)
+
     if (lopputulos === 0) {
-        let boss_sprite= Math.floor(Math.random()*5)+1
         bossdialogi.textContent = "Molemmat valtisivat saman!"
         setTimeout(() => {
-            bossi.src = "./Lentopeli_2_grafiikat/Clong_idle.png"
+            const boss_sprites=["./Lentopeli_2_grafiikat/Clong_idle.png", "./Lentopeli_2_grafiikat/Clong_hold_5.png", "./Lentopeli_2_grafiikat/Clong_idle.png"]
+
+            bossi.src =boss_sprites[Math.floor(Math.random()*3)]
+
         }, 1000);
     }
     else if (lopputulos === 1) {
         bossdialogi.textContent = "Sinä menetit 5 hp:ta!"
         if (boss_action === 0) {
             bossi.src = "./Lentopeli_2_grafiikat/Clong_ATK_rock.png"
+            setTimeout(() => {
+            bossi.src="./Lentopeli_2_grafiikat/Clong_idle.png"}, 1500);
         }
+
         else if (boss_action === 1) {
             bossi.src = "./Lentopeli_2_grafiikat/Clong_ATK_paper.png"
-        }
+            setTimeout(() => {
+            bossi.src="./Lentopeli_2_grafiikat/Clong_idle.png"
+            }, 1500);}
+
         else {
             bossi.src = "./Lentopeli_2_grafiikat/Clong_ATK_scissors.png"
-        }
+            setTimeout(() => {
+            bossi.src="./Lentopeli_2_grafiikat/Clong_idle.png"
+            }, 1500);}
+
         try {
             lähetä_viesti("B_"+ 5)
         } catch (e) {
@@ -40,10 +53,16 @@ function lopputulos(player_action) {
         }
     }
     else if (lopputulos === 2) {
+        const boss_hurt=["./Lentopeli_2_grafiikat/Clong_hurt_1.png", "./Lentopeli_2_grafiikat/Clong_hurt_2.png", "./Lentopeli_2_grafiikat/Clong_hurt_3.png",
+            "./Lentopeli_2_grafiikat/Clong_hurt_4.png"]
         bossdialogi.textContent = "Pahis menetti yhden elämän!"
         bossHp -= 1
         currentBosshp.textContent = `Hänellä on ${bossHp} elämää`
-        bossi.src = "./Lentopeli_2_grafiikat/Clong_hurt_1.png"
+        bossi.src = boss_hurt[Math.floor(Math.random()*4)]
+
+         setTimeout(() => {
+            bossi.src="./Lentopeli_2_grafiikat/Clong_idle.png"
+            }, 1500);
     }
 }
 
