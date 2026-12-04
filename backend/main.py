@@ -54,6 +54,8 @@ def viestimies():
                     return jsonify(result=f"sinä olet{pelaajat_lista[request.remote_addr].nimi}")
             except:
                 return jsonify(result="en tiedä kuka olet")
+        case "kokeile_vaihtoa":
+            return jsonify(result="MENE_vaihda.html")
         case _:
             if data['lähetysarvo'].split("/")[-1][:2] == "L_":
                 print("There was an attempt at creating")
@@ -61,7 +63,7 @@ def viestimies():
                 print(luotu_pelaaja)
                 pelaajat_lista[request.remote_addr] = luotu_pelaaja
                 print(pelaajat_lista)
-                return jsonify(result=luotu_pelaaja.nimi)
+                return jsonify(result="MENE_vaihda.html")
 
             if data['lähetysarvo'].split("/")[-1][:2] == "E_":
                 print("There was an attempt at finding")
@@ -69,7 +71,7 @@ def viestimies():
                 löydetty_pelaaja = peli3.etsi_kayttaja(data['lähetysarvo'].split("/")[-1][2:])
                 pelaajat_lista[request.remote_addr] = löydetty_pelaaja
                 print(pelaajat_lista)
-                return jsonify(result=löydetty_pelaaja.nimi)
+                return jsonify(result="MENE_vaihda.html")
 
             if data['lähetysarvo'].split("/")[-1][:2] == "G_":
                 currentUser = peli3.etsi_kayttaja(pelaajat_lista[request.remote_addr].nimi)
