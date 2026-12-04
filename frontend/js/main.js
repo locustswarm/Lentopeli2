@@ -3,8 +3,9 @@ function lähetä_viesti(saatuarvo = window.location.href) {
         url: '/viestikanava', type: 'POST', contentType: 'application/json',
         data: JSON.stringify({'lähetysarvo': saatuarvo}),
         success: function (response) {
+            if (response.result.slice(0,5) == "MENE_") {window.location.href = response.result.slice(5);};
             document.getElementById('vastausjuttu').innerHTML = response.result;
-            console.log(response);
+            console.log("losodaoaisudfhdfsauhudsfhudsfjds " + response.result);
             return response.result;
         },
         error: function (error) {
