@@ -64,13 +64,13 @@ def viestimies():
                 return jsonify(result="MENE_vaihda.html")
 
             if data['lähetysarvo'].split("/")[-1][:2] == "G_":
-                currentUser = peli3.etsi_kayttaja(pelaajat_lista[request.remote_addr].nimi)
-                Oliot.Player.saa_hp(currentUser,int(data['lähetysarvo'].split("/")[-1][2:]))
-                Oliot.Player.saa_rahaa(currentUser,-10)
+                currentUser = pelaajat_lista[request.remote_addr]
+                currentUser.saa_hp(int(data['lähetysarvo'].split("/")[-1][2:]))
+                currentUser.saa_rahaa(-10)
 
             if data['lähetysarvo'].split("/")[-1][:2] == "B_":
-                currentUser = peli3.etsi_kayttaja(pelaajat_lista[request.remote_addr].nimi)
-                Oliot.Player.saa_hp(currentUser,-5)
+                currentUser = pelaajat_lista[request.remote_addr].nimi
+                currentUser.saa_hp(-5)
                 if currentUser.hp <= 0:
                     #die
                     pass
