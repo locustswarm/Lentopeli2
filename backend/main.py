@@ -26,7 +26,7 @@ def viestimies():
                 if pelaajat_lista[request.remote_addr] == "":
                     return jsonify(result="et ole kirjautunut")
                 else:
-                    return jsonify(result=f"sinä olet kirjautunut sisään nimellä{pelaajat_lista[request.remote_addr].nimi}")
+                    return jsonify(result=f"MENE_vaihda.html")
             except Exception:
                 return jsonify(result="et ole kirjautunut")
         case "bossfight.html":
