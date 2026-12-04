@@ -18,6 +18,7 @@ function lopputulos(player_action) {
     else if (lopputulos === 1) {
         bossdialogi.textContent = "Sinä menetit 5 hp:ta!"
         kauppias.src = "./Lentopeli_2_grafiikat/Clong_idle.png"
+        lähetä_viesti("B_")
     }
     else if (lopputulos === 2) {
         bossdialogi.textContent = "Pahis menetti yhden elämän!"
