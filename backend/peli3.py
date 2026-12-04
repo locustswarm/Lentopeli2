@@ -71,8 +71,8 @@ def luo_kayttaja(nykyKayttaja):
         player.tulosta_tiedot()
         return player
 
-#nykyKayttaja="Jyrki2"
-#print(luo_kayttaja(nykyKayttaja))
+#nykyKayttaja="arsenicCatnip"
+#print(etsi_kayttaja(nykyKayttaja))
 
 
 

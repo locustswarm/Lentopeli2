@@ -44,14 +44,20 @@ class Player:
         print("Haulikko meni rikki")
 
     def tuhoa_lentoasema(self, icao):
+        yhteys = sqlYhteys.yhteys
+        DBkursori = yhteys.cursor()
         self.kenttia_tuhottu.append(icao)
         print("Tämä lentoasema on nyt vapaa pahuuden voimilta")
+        sql_kysely=f"insert into airport_cleared values({self.gameID}, '{icao}');"
+        DBkursori.execute(sql_kysely)
 
     def meneta_hp(self, hp_lost:int):
         self.hp-=hp_lost
         print(f"{self.nimi} menetti {hp_lost} pistettä polttoainetta")
 
     def saa_hp(self, hp_gained:int):
+        print(self, hp_gained)
+        print(self.hp)
         self.hp+=hp_gained
         print(f"sait {hp_gained} pistettä polttoainetta")
 
@@ -120,7 +126,7 @@ if testaus:
     player.saa_rahaa(-413)
     player.tulosta_tiedot()
 
-    player.tuhoa_lentoasema("EFHK")
+    player.tuhoa_lentoasema("EFHF")
     player.tulosta_tiedot()
 
     player.velkaannu()

@@ -11,3 +11,87 @@ li a {width:10rem;
     text-align: center;
     text-decoration: none;
     list-style-type:none;}
+
+#bgvidi {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+}
+
+.kauppa .maini {
+    position: fixed;
+    width: 100%;
+}
+#kauppias {
+    width: 314px;
+    display: grid;
+    margin: auto;
+    justify-content: center;
+}
+
+#kauppias p {
+    background-color: white;
+    font-size: 1.5rem;
+    text-align: center;
+    margin: 0;
+    height: 0.5rem;
+    height: 2.5rem;
+    width: 314px;
+}
+
+.kauppa #valikko2 {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.kauppa #valikko1 {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.kauppa button {
+    justify-content: center;
+    font-size: 6rem;
+    width: 50%;
+    height: 21.5rem;
+    border-style: solid;
+}
+
+.kauppa{
+    margin: auto;
+}
+
+#bossi-dialogi {
+    width: 314px;
+    display: grid;
+    margin: auto;
+    justify-content: center;
+}
+
+#bossi-dialogi p {
+    font-size: 1.5rem;
+    text-align: center;
+    margin: 0;
+    height: 0.5rem;
+    height: 2.5rem;
+    width: 314px;
+}
+
+.ksp {
+    margin: 0;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.ksp button {
+    justify-content: center;
+    width: 50%;
+    height: 19rem;
+    font-size: 6rem;
+}
+
+.bossfight {
+    margin: 0;
+}
