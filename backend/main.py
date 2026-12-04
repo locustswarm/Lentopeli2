@@ -93,7 +93,7 @@ def viestimies():
                 if currentUser.hp <= 0:
                     #die
                     pass
-                return jsonify(stats.printstats([currentUser.nimi, currentUser.hp]))
+                return jsonify(result=f"{stats.printstats([currentUser.nimi, currentUser.hp])}")
 
             if data['lähetysarvo'].split("/")[-1][:5] == "MENE_":
                 print(f"yritettiiin mennä mestaan{data['lähetysarvo'].split("/")[-1]}")
