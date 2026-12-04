@@ -54,6 +54,11 @@ def viestimies():
                     return jsonify(result=f"sinä olet{pelaajat_lista[request.remote_addr].nimi}")
             except:
                 return jsonify(result="en tiedä kuka olet")
+        case "velka.html":
+            pass
+        case "velka":
+            return jsonify(result="""<img src='Lentopeli_2_grafiikat/shopp_wizzord_calling.png' alt='die,kid'>
+                                     <audio autoplay hidden src='audio/viikate.mp3'type='audio/mpeg' onended='loppu()'></audio>""")
         case "kokeile_vaihtoa":
             return jsonify(result="MENE_vaihda.html")
         case _:
@@ -77,7 +82,10 @@ def viestimies():
                 currentUser = pelaajat_lista[request.remote_addr]
                 currentUser.saa_hp(int(data['lähetysarvo'].split("/")[-1][2:]))
                 currentUser.saa_rahaa(-10)
-                return jsonify(result=f"sinulla nyt {currentUser.hp}, raha jäljellä {currentUser.rahat}")
+                if currentUser.rahat <= 0:
+                    return jsonify(result="MENE_velka.html")
+                else:
+                    return jsonify(result=f"sinulla nyt {currentUser.hp}, raha jäljellä {currentUser.rahat}")
 
             if data['lähetysarvo'].split("/")[-1][:2] == "B_":
                 currentUser = pelaajat_lista[request.remote_addr]
