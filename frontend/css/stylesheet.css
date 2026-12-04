@@ -115,8 +115,10 @@ li a {width:10rem;
 }
 
 .ksp button {
+    background-color: rgb(95 95 255 / 0);
     justify-content: center;
     width: 50%;
+    border-style: none;
     height: 19rem;
     font-size: 6rem;
 }

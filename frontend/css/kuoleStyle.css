@@ -1,0 +1,10 @@
+body {background-color:black;}
+#kuoleTaivoita {display:block;
+                margin:auto;}
+
+button {margin:auto;
+       display:block;
+    height:3rem;
+    width:6rem;
+    background-color:#3F48CC;
+    color:white}
