@@ -26,19 +26,25 @@ li a {width:10rem;
 }
 #kauppias {
     width: 314px;
+    height: 30rem;
     display: grid;
     margin: auto;
+    margin-bottom: 2.5rem;
     justify-content: center;
 }
 
+#kauppias img {
+    height: 30rem;
+}
+
 #kauppias p {
-    background-color: white;
+    background-color: #2F1347;
+    color: #FFC90E;
     font-size: 1.5rem;
     text-align: center;
     margin: 0;
-    height: 0.5rem;
     height: 2.5rem;
-    width: 314px;
+    width: 456.26px;
 }
 
 .kauppa #valikko2 {
@@ -53,9 +59,11 @@ li a {width:10rem;
 
 .kauppa button {
     justify-content: center;
-    font-size: 6rem;
+    font-size: 4rem;
+    background-color: #3F48CC;
+    color: white;
     width: 50%;
-    height: 21.5rem;
+    height: 15rem;
     border-style: solid;
 }
 
