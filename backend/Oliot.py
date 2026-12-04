@@ -1,4 +1,5 @@
 import sqlYhteys
+import random
 class Player:
 
     def __init__(self, nimi:str, gameID:int, hp:int, sijainti:str, kenttia_tuhottu:list, rahat:int, haulikot=0,  kentan_tyyppi="Null and void"):
@@ -10,6 +11,7 @@ class Player:
         self.kenttia_tuhottu = kenttia_tuhottu
         self.rahat = rahat
         self.haulikot = haulikot
+        self.tavoite=4
 
     def tulosta_tiedot(self):
         print("")
@@ -23,18 +25,23 @@ class Player:
         print(f"kenttiä_tuhottu: {self.kenttia_tuhottu}")
 
 
-    def saa_rahaa(self, money_count):
-        if money_count < 0:
-            self.rahat+=money_count
-            print("Kiitos ostoksesta :DDD")
-        else:
-            self.rahat+=money_count
-            print(f"Massiivista!!!! Sait {money_count} Kruunua :D!")
+
 
     def saa_haulikko(self, shotgun=1):
         self.haulikot+=shotgun
         print("Löysit kertakäyttöisen haulikon :O")
         print("Kenties tästä voi olla hyötyä myöhemmin")
+
+    def saa_rahaa(self, money_count):
+        if money_count < 0:
+            self.rahat += money_count
+            print("Kiitos ostoksesta :DDD")
+        else:
+            self.rahat += money_count
+            print(f"Massiivista!!!! Sait {money_count} Kruunua :D!")
+            haullikko_chance = random.randint(1, 6)
+            if haullikko_chance == 5:
+                self.saa_haulikko()
 
 
     def kayta_haulikko(self):
@@ -50,6 +57,8 @@ class Player:
         print("Tämä lentoasema on nyt vapaa pahuuden voimilta")
         sql_kysely=f"insert into airport_cleared values({self.gameID}, '{icao}');"
         DBkursori.execute(sql_kysely)
+        if len(self.kenttia_tuhottu)==self.tavoite:
+            print("Voitit pelin :D")
 
     def meneta_hp(self, hp_lost:int):
         self.hp-=hp_lost
@@ -79,10 +88,10 @@ class Player:
         DBkursori.execute(sql_kysely)
 
     def kuole(self):
-        pass
+        self.hp=0
 
     def velkaannu(self):
-        print("kukkarossi paino kävi negatiiviseksi")
+        print("kukkarosi paino kävi negatiiviseksi")
         self.hp=0
 
 
@@ -123,10 +132,10 @@ if testaus:
     player.update_stats()
     player.vaihda_sijaintia("EFHK")
 
-    player.saa_rahaa(-413)
+    player.saa_rahaa(-33)
     player.tulosta_tiedot()
 
-    player.tuhoa_lentoasema("EFHF")
+    player.tuhoa_lentoasema("AGGH")
     player.tulosta_tiedot()
 
     player.velkaannu()
