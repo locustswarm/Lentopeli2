@@ -45,7 +45,7 @@ poistuKaupasta.addEventListener('mouseout', function () {
 });
 
 poistuKaupasta.addEventListener('click', function () {
-    window.location.href = "etusivu.html";
+    window.location.href = "vaihda.html";
 });
 
 ostaPolttoainetta.addEventListener('click', async function () {
