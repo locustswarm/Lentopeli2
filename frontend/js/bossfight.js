@@ -5,6 +5,7 @@ const bossi = document.querySelector("#bossi")
 const kivi = document.querySelector("#kivi")
 const sakset = document.querySelector("#sakset")
 const paperi = document.querySelector("#paperi")
+const currentBosshp = document.querySelector("#bosshp")
 let bossHp = 5
 
 function lopputulos(player_action) {
@@ -18,18 +19,23 @@ function lopputulos(player_action) {
     }
     else if (lopputulos === 1) {
         bossdialogi.textContent = "Sinä menetit 5 hp:ta!"
-        kauppias.src = "./Lentopeli_2_grafiikat/Clong_idle.png"
-        lähetä_viesti("B_")
+        bossi.src = "./Lentopeli_2_grafiikat/Clong_idle.png"
+        try {
+            lähetä_viesti("B_"+ 5)
+        } catch (e) {
+            console.log(e)
+        }
     }
     else if (lopputulos === 2) {
         bossdialogi.textContent = "Pahis menetti yhden elämän!"
+        bossHp -= 1
+        currentBosshp.textContent = `Hänellä on ${bossHp} elämää`
         bossi.src = "./Lentopeli_2_grafiikat/Clong_hurt_1.png"
     }
 }
 
 kivi.addEventListener('click', function () {
     lopputulos(0)
-
 });
 
 sakset.addEventListener('click', function () {

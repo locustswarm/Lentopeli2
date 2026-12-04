@@ -89,10 +89,11 @@ def viestimies():
 
             if data['lähetysarvo'].split("/")[-1][:2] == "B_":
                 currentUser = pelaajat_lista[request.remote_addr]
-                currentUser.saa_hp(-5)
+                currentUser.meneta_hp(int(data['lähetysarvo'].split("/")[-1][2:]))
                 if currentUser.hp <= 0:
                     #die
                     pass
+                return jsonify(stats.printstats([currentUser.nimi, currentUser.hp]))
 
             if data['lähetysarvo'].split("/")[-1][:5] == "MENE_":
                 print(f"yritettiiin mennä mestaan{data['lähetysarvo'].split("/")[-1]}")
