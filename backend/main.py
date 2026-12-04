@@ -77,9 +77,10 @@ def viestimies():
                 currentUser = pelaajat_lista[request.remote_addr]
                 currentUser.saa_hp(int(data['lähetysarvo'].split("/")[-1][2:]))
                 currentUser.saa_rahaa(-10)
+                return jsonify(result=f"sinulla nyt {currentUser.hp}, raha jäljellä {currentUser.rahat}")
 
             if data['lähetysarvo'].split("/")[-1][:2] == "B_":
-                currentUser = pelaajat_lista[request.remote_addr].nimi
+                currentUser = pelaajat_lista[request.remote_addr]
                 currentUser.saa_hp(-5)
                 if currentUser.hp <= 0:
                     #die
