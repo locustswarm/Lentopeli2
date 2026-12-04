@@ -23,18 +23,17 @@ li a {width:10rem;
 .kauppa .maini {
     position: fixed;
     width: 100%;
+    height: auto;
 }
 #kauppias {
-    width: 314px;
-    height: 30rem;
+    width: 35%;
     display: grid;
     margin: auto;
-    margin-bottom: 2.5rem;
     justify-content: center;
 }
 
 #kauppias img {
-    height: 30rem;
+    width: 100%;
 }
 
 #kauppias p {
@@ -44,7 +43,7 @@ li a {width:10rem;
     text-align: center;
     margin: 0;
     height: 2.5rem;
-    width: 456.26px;
+    width: 588.95px;
 }
 
 .kauppa #valikko2 {
@@ -63,7 +62,7 @@ li a {width:10rem;
     background-color: #3F48CC;
     color: white;
     width: 50%;
-    height: 15rem;
+    height: 100%;
     border-style: solid;
 }
 
