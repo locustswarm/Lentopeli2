@@ -54,6 +54,11 @@ def viestimies():
                     return jsonify(result=f"sinä olet{pelaajat_lista[request.remote_addr].nimi}")
             except:
                 return jsonify(result="en tiedä kuka olet")
+        case "velka.html":
+            pass
+        case "velka":
+            return jsonify(result="""<div id="kauppias"><img src='Lentopeli_2_grafiikat/shopp_wizzord_calling.png' alt='die,kid'></div>
+                                     <audio autoplay hidden src="audio/viikate.mp3" type="audio/mpeg" onended="loppu()"></audio>""")
         case "kokeile_vaihtoa":
             return jsonify(result="MENE_vaihda.html")
         case _:
@@ -74,16 +79,21 @@ def viestimies():
                 return jsonify(result="MENE_vaihda.html")
 
             if data['lähetysarvo'].split("/")[-1][:2] == "G_":
-                currentUser = peli3.etsi_kayttaja(pelaajat_lista[request.remote_addr].nimi)
-                Oliot.Player.saa_hp(currentUser,int(data['lähetysarvo'].split("/")[-1][2:]))
-                Oliot.Player.saa_rahaa(currentUser,-10)
+                currentUser = pelaajat_lista[request.remote_addr]
+                currentUser.saa_hp(int(data['lähetysarvo'].split("/")[-1][2:]))
+                currentUser.saa_rahaa(-10)
+                if currentUser.rahat <= 0:
+                    return jsonify(result="MENE_velka.html")
+                else:
+                    return jsonify(result=f"sinulla nyt {currentUser.hp}, raha jäljellä {currentUser.rahat}")
 
             if data['lähetysarvo'].split("/")[-1][:2] == "B_":
-                currentUser = peli3.etsi_kayttaja(pelaajat_lista[request.remote_addr].nimi)
-                Oliot.Player.saa_hp(currentUser,-5)
+                currentUser = pelaajat_lista[request.remote_addr]
+                currentUser.meneta_hp(int(data['lähetysarvo'].split("/")[-1][2:]))
                 if currentUser.hp <= 0:
                     #die
                     pass
+                return jsonify(stats.printstats([currentUser.nimi, currentUser.hp]))
 
             if data['lähetysarvo'].split("/")[-1][:5] == "MENE_":
                 print(f"yritettiiin mennä mestaan{data['lähetysarvo'].split("/")[-1]}")

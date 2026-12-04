@@ -71,18 +71,27 @@ li a {width:10rem;
 }
 
 .bossfight #vastausjuttu {
-    display: block;
+    display: inline;
+    width: 33%;
     background-color: white;
     list-style: none;
-    padding: 4rem;
-    justify-content: right;
-    justify-self: left;
+    margin: 0;
+    justify-items: center;
+}
+
+#bossscreen {
+    display: block;
+    margin: 0;
+    width: 33%;
+    background-color: white;
+    justify-content: center;
+    justify-items: center;
 }
 
 #bossi-dialogi {
-    width: 314px;
+    width: 33%;
     display: grid;
-    margin: auto;
+    margin: 0;
     justify-content: center;
 }
 
@@ -93,6 +102,10 @@ li a {width:10rem;
     height: 0.5rem;
     height: 2.5rem;
     width: 314px;
+}
+
+.bossfight main {
+    display: flex;
 }
 
 .ksp {
@@ -110,4 +123,17 @@ li a {width:10rem;
 
 .bossfight {
     margin: 0;
+}
+#velkakuva {
+    width: 100%;
+    display: grid;
+    margin: auto;
+    justify-content: center;
+}
+
+#velkakuva img {
+    width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  display: block;
 }
