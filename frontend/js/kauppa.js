@@ -13,7 +13,7 @@ const kauppiasDialogi = document.querySelector("#kauppias p")
 valikko2.style.display = "none"
 setTimeout(() => {
     kauppiasDialogi.textContent = "";
-}, 2000);
+}, 3000);
 
 ostaKaupasta.addEventListener('click', function(){
     valikko1.style.display = "none"
@@ -22,7 +22,7 @@ ostaKaupasta.addEventListener('click', function(){
     kauppiasDialogi.textContent = "Polttoaineen hinta on 5 euroa"
     setTimeout(() => {
         kauppiasDialogi.textContent = ""
-    }, 2000);
+    }, 3000);
     takaisin.addEventListener('mouseover', function () {
         kauppias.src = "./Lentopeli_2_grafiikat/shopp_wizzord_light_gasol.png"
     });
@@ -54,9 +54,8 @@ ostaPolttoainetta.addEventListener('click', async function () {
     } catch (e) {
         console.log(e)
     }
-    kauppiasDialogi.textContent = "Kiitos ostoksesta!"
     setTimeout(() => {
         kauppiasDialogi.textContent = ""
-    }, 2000);
+    }, 3000);
     ostoAudio.play()
 });
