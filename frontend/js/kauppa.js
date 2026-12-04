@@ -13,7 +13,7 @@ valikko2.style.display = "none"
 ostaKaupasta.addEventListener('click', function(){
     valikko1.style.display = "none"
     valikko2.style.display = "flex"
-    kauppias.src = "./Image_dump/shopp_wizzord_placeholder_hold_gasol.png"
+    kauppias.src = "./Lentopeli_2_grafiikat/shopp_wizzord.png"
     takaisin.addEventListener('mouseover', function () {
         kauppias.src = "./Image_dump/shopp_wizzord_placeholder_light_gasol.png"
     });
