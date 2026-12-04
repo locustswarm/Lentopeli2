@@ -5,6 +5,7 @@ const bossi = document.querySelector("#bossi")
 const kivi = document.querySelector("#kivi")
 const sakset = document.querySelector("#sakset")
 const paperi = document.querySelector("#paperi")
+let bossHp = 5
 
 function lopputulos(player_action) {
     let boss_action = Math.floor(Math.random() * 3);

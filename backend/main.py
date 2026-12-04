@@ -1,6 +1,7 @@
 
 from flask import Flask, send_from_directory, request, jsonify
 import controller.imgdump as imgdump
+import controller.stats as stats
 import peli3
 import Oliot
 import random
@@ -26,6 +27,15 @@ def viestimies():
                     return jsonify(result="et ole kirjautunut")
                 else:
                     return jsonify(result=f"sinä olet kirjautunut sisään nimellä{pelaajat_lista[request.remote_addr].nimi}")
+            except Exception:
+                return jsonify(result="et ole kirjautunut")
+        case "bossfight.html":
+            try:
+                if pelaajat_lista[request.remote_addr] == "":
+                    return jsonify(result="et ole kirjautunut")
+                else:
+                    currentUser = pelaajat_lista[request.remote_addr]
+                    return jsonify(result=f"{stats.printstats([currentUser.nimi, currentUser.hp])}")
             except Exception:
                 return jsonify(result="et ole kirjautunut")
         case "vaihda.html":
