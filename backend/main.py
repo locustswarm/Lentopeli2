@@ -71,7 +71,6 @@ def viestimies():
                 print(f"yritettiiin mennä mestaan{data['lähetysarvo'].split("/")[-1]}")
                 return jsonify(result=f"yritettiiin mennä mestaan{data['lähetysarvo'].split("/")[-1]}")
             print(data['lähetysarvo'].split("/")[-1])
-            return jsonify(result="found you!")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
