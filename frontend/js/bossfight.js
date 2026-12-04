@@ -18,11 +18,21 @@ function lopputulos(player_action) {
     if (lopputulos === 0) {
         let boss_sprite= Math.floor(Math.random()*5)+1
         bossdialogi.textContent = "Molemmat valtisivat saman!"
-        bossi.src = "./Lentopeli_2_grafiikat/Clong_idle.png"
+        setTimeout(() => {
+            bossi.src = "./Lentopeli_2_grafiikat/Clong_idle.png"
+        }, 1000);
     }
     else if (lopputulos === 1) {
         bossdialogi.textContent = "Sinä menetit 5 hp:ta!"
-        bossi.src = "./Lentopeli_2_grafiikat/Clong_idle.png"
+        if (boss_action === 0) {
+            bossi.src = "./Lentopeli_2_grafiikat/Clong_ATK_rock.png"
+        }
+        else if (boss_action === 1) {
+            bossi.src = "./Lentopeli_2_grafiikat/Clong_ATK_paper.png"
+        }
+        else {
+            bossi.src = "./Lentopeli_2_grafiikat/Clong_ATK_scissors.png"
+        }
         try {
             lähetä_viesti("B_"+ 5)
         } catch (e) {
