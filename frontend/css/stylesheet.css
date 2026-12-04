@@ -127,15 +127,13 @@ li a {width:10rem;
     margin: 0;
 }
 #velkakuva {
-    width: 100%;
+    width: 80%;
     display: grid;
     margin: auto;
     justify-content: center;
 }
 
 #velkakuva img {
-    width: 100vw;
-  height: 100vh;
   object-fit: cover;
   display: block;
 }
