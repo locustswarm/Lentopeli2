@@ -70,6 +70,15 @@ li a {width:10rem;
     margin: auto;
 }
 
+.bossfight #vastausjuttu {
+    display: block;
+    background-color: white;
+    list-style: none;
+    padding: 4rem;
+    justify-content: right;
+    justify-self: left;
+}
+
 #bossi-dialogi {
     width: 314px;
     display: grid;
