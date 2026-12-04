@@ -91,8 +91,8 @@ def viestimies():
                 currentUser = pelaajat_lista[request.remote_addr]
                 currentUser.meneta_hp(int(data['lähetysarvo'].split("/")[-1][2:]))
                 if currentUser.hp <= 0:
-                    #die
-                    pass
+                    currentUser.kuole()
+                    return jsonify(result="MENE_kuole.html")
                 return jsonify(result=f"{stats.printstats([currentUser.nimi, currentUser.hp])}")
 
             if data['lähetysarvo'].split("/")[-1][:5] == "MENE_":

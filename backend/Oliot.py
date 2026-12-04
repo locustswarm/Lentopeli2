@@ -89,6 +89,8 @@ class Player:
 
     def kuole(self):
         self.hp=0
+        print(f"{self.nimi} Kuoli")
+        self.update_stats()
 
     def velkaannu(self):
         print("kukkarosi paino kävi negatiiviseksi")
