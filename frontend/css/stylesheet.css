@@ -32,6 +32,20 @@ body {margin:0}
 
 #etusivu-footer {padding:2rem;}
 
+#valikko-body {background-color:black;}
+
+#valikko-main {text-align:center;
+                padding:3rem;
+                color:white;}
+
+#valikko-main button{background-color:#3F48CC;
+                        color:white;
+                        padding:1rem 4rem 1rem 4rem;
+                        display:block;
+                        margin:auto;}
+
+#valikko-main img {display:block;
+                  margin:auto;}
 
 #bgvidi {
     position: fixed;

@@ -19,10 +19,10 @@ ostaKaupasta.addEventListener('click', function(){
     valikko1.style.display = "none"
     valikko2.style.display = "flex"
     kauppias.src = "./Lentopeli_2_grafiikat/shopp_wizzord_hold_gasol.png"
-    kauppiasDialogi.textContent = "Polttoaineen hinta on 5 euroa"
-    setTimeout(() => {
-        kauppiasDialogi.textContent = ""
-    }, 3000);
+    kauppiasDialogi.textContent = "Polttoaineen hinta on 5 kr"
+    //setTimeout(() => {
+        //kauppiasDialogi.textContent = ""
+    //}, 3000);
     takaisin.addEventListener('mouseover', function () {
         kauppias.src = "./Lentopeli_2_grafiikat/shopp_wizzord_light_gasol.png"
     });

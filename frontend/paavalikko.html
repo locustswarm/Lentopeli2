@@ -3,19 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <title>Päävalikko</title>
+    <link href="css/stylesheet.css" rel="stylesheet">
     <script src="js/jquery-4.1.0.min.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/paavalikko.js" defer></script>
 </head>
-<body>
+<body id="valikko-body">
+<main id="valikko-main">
     <audio autoplay hidden id="audi" src='audio/paavalikko.mp3'type='audio/mpeg'></audio>
+    <img src="Lentopeli_2_grafiikat/Lentopeli_v2-copy(4)_cover.png" width="627" height="624" alt="Our cool game">
+    <div id="vastausjuttu"></div>
     <button id="uus-peli">Uusi peli</button>
     <button id="jatka-pelia">Jatka peliä</button>
-    <div id="vastausjuttu"></div>
     <a id="poistu" href="etusivu.html">
     <button>Poistu</button>
         </a>
-
+</main>
     <p id="vastausjuttu"></p>
 </body>
 </html>
