@@ -13,8 +13,12 @@ async function tarkista_kayttaja() {
     }
 }
 
-function ongelma() {
+async function ongelma() {
     alert("Käyttäjää ei löytynyt. Palaat takaisin etusivulle.");
+    await fetch('/kirjaudu_ulos', {
+        method: 'POST'
+    });
+    
     window.location.href = 'etusivu.html';
 }
 

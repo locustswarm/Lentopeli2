@@ -15,6 +15,26 @@ app = Flask(__name__, static_folder="../frontend", static_url_path="")
 def sivusto():
     return send_from_directory("../frontend", "etusivu.html")
 
+@app.route('/kirjaudu_ulos', methods=['POST'])
+def kirjaudu_ulos():
+    # kunha se ees yrittää nii riittää, jos ei toimi nii ei oo välii koska se ei oo siel.
+    try:
+        pelaajat_lista.pop(request.remote_addr)
+    except:
+        pass
+
+    return jsonify(success=True)
+
+# pelaajaa
+@app.route('/tallenna', methods=['POST'])
+def tallenna():
+    try:
+        pelaaja = pelaajat_lista[request.remote_addr]
+        pelaaja.update_stats()
+        return jsonify(success=True)
+    except:
+        return jsonify(success=False)
+
 @app.route('/kartta')
 def kartta():
     return send_from_directory('../frontend/Lentopeli_2_grafiikat', 'world.svg')
