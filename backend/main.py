@@ -46,6 +46,13 @@ def testi():
     except:
         return jsonify(result=False)
 
+@app.route('/tuhoa_lentoasema', methods=['POST'])
+def tuhoa():
+    pelaaja = pelaajat_lista[request.remote_addr]
+    pelaaja: Oliot.Player
+    pelaaja.tuhoa_lentoasema(pelaaja.sijainti)
+    return jsonify(success=True)
+
 # Tää auttaa asemien haun nopeudessa
 # En tehnyt ite... tässä linkki mistä sain se
 # https://stackoverflow.com/questions/1648917/given-a-latitude-and-longitude-and-distance-i-want-to-find-a-bounding-box
@@ -108,7 +115,7 @@ def asemanvaihto():
     pelaaja: Oliot.Player
     uusi_sijainti = request.args.get('sijainti')
     hinta = request.args.get('hinta')
-
+    
     pelaaja.vaihda_sijaintia(uusi_sijainti)
     pelaaja.meneta_hp(int(hinta))
 
@@ -119,12 +126,12 @@ def pelaajatieto():
     pelaaja = pelaajat_lista[request.remote_addr]
     pelaaja: Oliot.Player
     onko_iso = peli3.sql_otto(f"select type from airport where ident='{pelaaja.sijainti}'")[0][0] == 'large_airport'
-    
+
     tulos = {
         'nimi': pelaaja.nimi,
         'hp': pelaaja.hp,
         'sijainti': pelaaja.sijainti,
-        'kentat': len(pelaaja.kenttia_tuhottu),
+        'kentat': pelaaja.kenttia_tuhottu,
         'onko_iso': onko_iso
     }
 

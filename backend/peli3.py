@@ -51,8 +51,8 @@ def luo_kayttaja(nykyKayttaja):
     tulos1 = DBkursori.fetchall()
     for nimi in tulos1:
         if nimi[0]==nykyKayttaja or len(nykyKayttaja)==0:
-            print(nimi[0])
-            return "Käyttäjänimi on jo olemassa tai/ja on tyhjä"
+            print("Käyttäjänimi on jo olemassa tai/ja on tyhjä")
+            return None
     print(1)
     sql_kysely2=f"INSERT into game (co2_max, current_co2, gamertag, location, moneys, shotgun) VALUES (100, 100, '{nykyKayttaja}', 'EFHF', 0, 0);"
     DBkursori.execute(sql_kysely2)
