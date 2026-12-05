@@ -66,7 +66,12 @@ async function paivita_pelaajan_tiedot() {
                                 Nimi: ${tieto.result.nimi}<br>
                                 Polttoaine: ${tieto.result.hp}<br>
                                 Sijainti: ${tieto.result.sijainti}<br>
-                                Kenttiä tuhottu: ${tieto.result.kentat}`
+                                Kenttiä tuhottu: ${tieto.result.kentat}`;
+    
+    console.log(tieto.result.onko_iso);
+    if (tieto.result.onko_iso) {
+        window.location.href = 'bossfight.html';
+    }
 }
 
 async function paivita_tiedot(ident) {
@@ -91,10 +96,8 @@ async function paivita_tiedot(ident) {
         document.getElementById('lentoasemat').innerHTML = '';
 
         await paivita_pelaajan_tiedot();
-        if (tieto.result.onko_iso) {
-            window.location.href = 'bossfight.html';
-        }
-        else {
+
+        if (!tieto.result.onko_iso) {
             let raha = Math.floor(Math.random() * 80) + 20;
             await fetch(`rahanvaihto?raha=${raha}`, {
                 method: 'POST'
@@ -102,6 +105,7 @@ async function paivita_tiedot(ident) {
 
             document.getElementById('pelaajatieto').innerHTML += `<br>Massiivista!!!! Sait ${raha} Kruunua :D!!`;
         }
+
         aloitus();
     }
 
