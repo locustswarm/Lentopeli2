@@ -25,6 +25,10 @@ def kirjaudu_ulos():
 
     return jsonify(success=True)
 
+@app.route('/voitto_tarkistus')
+def tarkista_voitto():
+    pass
+
 # pelaajaa
 @app.route('/tallenna', methods=['POST'])
 def tallenna():

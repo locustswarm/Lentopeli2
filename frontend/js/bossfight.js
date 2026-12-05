@@ -8,6 +8,7 @@ const paperi = document.querySelector("#paperi")
 const kivikuva = document.querySelector("#kivi img")
 const saksikuva = document.querySelector("#sakset img")
 const paperikuva = document.querySelector("#paperi img")
+const napit = [kivi, sakset, paperi]
 const currentBosshp = document.querySelector("#bosshp")
 let bossHp = 5
 
@@ -19,12 +20,8 @@ function lopputulos(player_action) {
 
     if (lopputulos === 0) {
         bossdialogi.textContent = "Molemmat valtisivat saman!"
-        setTimeout(() => {
-            const boss_sprites=["./Lentopeli_2_grafiikat/Clong_idle.png", "./Lentopeli_2_grafiikat/Clong_hold_5.png", "./Lentopeli_2_grafiikat/Clong_idle.png"]
-
-            bossi.src =boss_sprites[Math.floor(Math.random()*3)]
-
-        }, 1000);
+        const boss_sprites=["./Lentopeli_2_grafiikat/Clong_idle.png", "./Lentopeli_2_grafiikat/Clong_hold_5.png", "./Lentopeli_2_grafiikat/Clong_idle.png"]
+        bossi.src =boss_sprites[Math.floor(Math.random()*3)]
     }
     else if (lopputulos === 1) {
         bossdialogi.textContent = "Sinä menetit 5 hp:ta!"
@@ -64,10 +61,34 @@ function lopputulos(player_action) {
             bossi.src="./Lentopeli_2_grafiikat/Clong_idle.png"
             }, 1500);
     }
+
+    if (bossHp <= 0) {
+        bossdialogi.textContent = 'Tämä lentoasema on nyt vapaa pahuuden voimilta';
+
+        // muuten ne kaikki menis päälle 1500ms pääst
+        let odotusaika = 1500;
+        let aika = odotusaika;
+        napit.forEach(nappi => nappi.style.pointerEvents = 'none');
+        // niit on 6?
+        for (let i = 1; i <= 6; i++) {
+            setTimeout(() => {
+            bossi.src=`./Lentopeli_2_grafiikat/Clong_death_${i}.png`
+            }, aika);
+            
+            aika += odotusaika;
+        }
+        
+        setTimeout(async () => {
+            await fetch('tuhoa_lentoasema', {
+                method: 'POST'
+            });
+            window.location.href = 'vaihda.html';
+        }, aika);
+    }
 }
 
 kivi.addEventListener('click', function () {
-    lopputulos(0)
+    lopputulos(0);
 });
 
 kivi.addEventListener('mouseover', function () {
@@ -79,7 +100,7 @@ kivi.addEventListener('mouseout', function () {
 });
 
 sakset.addEventListener('click', function () {
-    lopputulos(2)
+    lopputulos(2);
 });
 
 sakset.addEventListener('mouseover', function () {
@@ -91,7 +112,7 @@ sakset.addEventListener('mouseout', function () {
 });
 
 paperi.addEventListener('click', function () {
-    lopputulos(1)
+    lopputulos(1);
 });
 
 paperi.addEventListener('mouseover', function () {

@@ -28,7 +28,7 @@ def etsi_kayttaja(nykyKayttaja):
         print(f"löydettiin käyttäjä: {tulos1[0][3]}")
         for icao in tulos2:
             print(icao[0])
-            tuhotut_kentat.append(icao[0])
+            tuhotut_kentat.append((icao[0], icao[1]))
 
         player_id=tulos1[0][0]
         player_hp=tulos1[0][2]
@@ -62,9 +62,6 @@ def luo_kayttaja(nykyKayttaja):
 
     if len(tulos3)!=0:
         print(f"luotu kayttäjä {nykyKayttaja}")
-        for icao in tulos3:
-            print(icao[0])
-            tuhotut_kentat.append(icao[0])
 
         player_id=tulos3[0][0]
         player_hp=tulos3[0][2]

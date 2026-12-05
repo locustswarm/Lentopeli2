@@ -44,8 +44,16 @@ class Player:
         print("Haulikko meni rikki")
 
     def tuhoa_lentoasema(self, icao):
-        self.kenttia_tuhottu.append(icao)
+        yhteys = sqlYhteys.yhteys
+        DBkursori = yhteys.cursor()
+        DBkursori.execute(f"select type from airport where ident='{icao}'")
+        onko_iso = DBkursori.fetchall()[0][0] == 'large_airport'
+
+        DBkursori.execute(f"insert into airport_cleared (game_ID, airport_ident, large) values ({self.gameID}, '{icao}', {onko_iso})")
+
+        self.kenttia_tuhottu.append((icao, onko_iso))
         print("Tämä lentoasema on nyt vapaa pahuuden voimilta")
+
 
     def meneta_hp(self, hp_lost:int):
         self.hp-=hp_lost

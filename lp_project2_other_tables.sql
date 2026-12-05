@@ -11,9 +11,12 @@ foreign key (location) references airport(ident)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 
-create table airport_cleared(
+
+drop table if exists `airport_cleared`;
+create table if not exists airport_cleared(
 game_ID int,
 airport_ident varchar(10),
+large BOOLEAN,
 primary key(game_ID, airport_ident),
 foreign key(game_id) references game(id),
 foreign key(airport_ident) references airport(ident)

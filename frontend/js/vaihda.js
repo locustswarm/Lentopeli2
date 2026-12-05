@@ -47,12 +47,19 @@ async function hae_kartta(lentoasema) {
 }
 
 async function hae_lentoasemat() {
-    let vastaus = await fetch('/asemat');
+    let vastaus = await fetch('asemat');
     let a = await vastaus.json();
     return a.result;
 }
 
 async function aloitus() {
+    let vastaus = await fetch('voitto_tarkistus');
+    let tieto = await vastaus.json();
+    if (tieto.result) {
+        window.location.href = 'voita.html';
+        return;
+    }
+
     await paivita_pelaajan_tiedot();
     let lentoasemat = await hae_lentoasemat();
     await hae_kartta(lentoasemat);
@@ -102,9 +109,12 @@ async function paivita_tiedot(ident) {
             });
 
             document.getElementById('extrateksti').innerHTML = `<br>Massiivista!!!! Sait ${raha} Kruunua :D!!`;
+            await fetch('tuhoa_lentoasema', {
+                method: 'POST'
+            });
         }
 
-        aloitus();
+        await aloitus();
     }
 
     asematieto.appendChild(vaihto);
