@@ -115,7 +115,7 @@ def asemanvaihto():
     pelaaja: Oliot.Player
     uusi_sijainti = request.args.get('sijainti')
     hinta = request.args.get('hinta')
-    
+
     pelaaja.vaihda_sijaintia(uusi_sijainti)
     pelaaja.meneta_hp(int(hinta))
 
@@ -155,13 +155,7 @@ def viestimies():
         case "imgdump.html":
             return jsonify(result=f"{imgdump.imglista()}")
         case "paavalikko.html":
-            try:
-                if pelaajat_lista[request.remote_addr] == "":
-                    return jsonify(result="et ole kirjautunut")
-                else:
-                    return jsonify(result=f"MENE_vaihda.html")
-            except Exception:
-                return jsonify(result="et ole kirjautunut")
+            return jsonify(result='')
         case "bossfight.html":
             try:
                 if pelaajat_lista[request.remote_addr] == "":
@@ -172,7 +166,7 @@ def viestimies():
             except Exception:
                 return jsonify(result="et ole kirjautunut")
         case "vaihda.html":
-            pass
+            return jsonify(result='')
         case "tarkistus":
             try:
                 if pelaajat_lista[request.remote_addr] == "":
@@ -182,7 +176,7 @@ def viestimies():
             except:
                 return jsonify(result="en tiedä kuka olet")
         case "velka.html":
-            pass
+            return jsonify(result='')
         case "velka":
             return jsonify(result="""<div id="kauppias"><img src='Lentopeli_2_grafiikat/shopp_wizzord_calling.png' alt='die,kid'></div>
                                      <audio autoplay hidden src="audio/viikate.mp3" type="audio/mpeg" onended="loppu()"></audio>""")
@@ -195,7 +189,7 @@ def viestimies():
                 print(luotu_pelaaja)
                 pelaajat_lista[request.remote_addr] = luotu_pelaaja
                 print(pelaajat_lista)
-                return jsonify(result="MENE_vaihda.html")
+                return jsonify(result='MENE_' + 'vaihda.html' if luotu_pelaaja else 'paavalikko.html')
 
             if data['lähetysarvo'].split("/")[-1][:2] == "E_":
                 print("There was an attempt at finding")

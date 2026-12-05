@@ -6,10 +6,15 @@ function lähetä_viesti(saatuarvo = window.location.href) {
             if (response.result.length > 5) {
                 if (response.result.slice(0, 5) == "MENE_") {
                     window.location.href = response.result.slice(5);
-                }
-                ;
+                };
             }
-            document.getElementById('vastausjuttu').innerHTML = response.result;
+
+            try {
+                document.getElementById('vastausjuttu').innerHTML = response.result;
+            }
+            catch {
+                
+            }
             console.log("losodaoaisudfhdfsauhudsfhudsfjds " + response.result);
             return response.result;
         },

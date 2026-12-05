@@ -53,7 +53,7 @@ def luo_kayttaja(nykyKayttaja):
         if nimi[0]==nykyKayttaja or len(nykyKayttaja)==0:
             print("Käyttäjänimi on jo olemassa tai/ja on tyhjä")
             return None
-    print(1)
+        
     sql_kysely2=f"INSERT into game (co2_max, current_co2, gamertag, location, moneys, shotgun) VALUES (100, 100, '{nykyKayttaja}', 'EFHF', 0, 0);"
     DBkursori.execute(sql_kysely2)
     sql_kysely3=f"SELECT * FROM game WHERE gamertag='{nykyKayttaja}';"
