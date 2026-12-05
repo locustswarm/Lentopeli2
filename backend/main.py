@@ -19,6 +19,13 @@ def sivusto():
 def kartta():
     return send_from_directory('../frontend/Lentopeli_2_grafiikat', 'world.svg')
 
+@app.route('/testi')
+def testi():
+    try:
+        return jsonify(result=True) if pelaajat_lista[request.remote_addr] and request.remote_addr in pelaajat_lista else jsonify(result=False)
+    except:
+        return jsonify(result=False)
+
 # Tää auttaa asemien haun nopeudessa
 # En tehnyt ite... tässä linkki mistä sain se
 # https://stackoverflow.com/questions/1648917/given-a-latitude-and-longitude-and-distance-i-want-to-find-a-bounding-box
