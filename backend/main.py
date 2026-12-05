@@ -27,7 +27,9 @@ def kirjaudu_ulos():
 
 @app.route('/voitto_tarkistus')
 def tarkista_voitto():
-    pass
+    pelaaja_id = pelaajat_lista[request.remote_addr].gameID
+    voitto = peli3.sql_otto(f"select count(*) from airport_cleared where game_ID='{pelaaja_id}' and large=1")[0][0] >= 4
+    return jsonify(result=voitto)
 
 # pelaajaa
 @app.route('/tallenna', methods=['POST'])
@@ -53,7 +55,6 @@ def testi():
 @app.route('/tuhoa_lentoasema', methods=['POST'])
 def tuhoa():
     pelaaja = pelaajat_lista[request.remote_addr]
-    pelaaja: Oliot.Player
     pelaaja.tuhoa_lentoasema(pelaaja.sijainti)
     return jsonify(success=True)
 
