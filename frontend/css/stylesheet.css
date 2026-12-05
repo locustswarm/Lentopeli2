@@ -2,15 +2,36 @@ header {background-color: #838cba;
         display: flex;
         justify-content: space-between;}
 
+nav img{float:left}
+
 nav>ul {display:flex;
     list-style-type: none;
-    gap:4rem;}
+    gap:4rem;
+    padding:5px}
+
+nav>ul a{color:black;}
 
 li a {width:10rem;
     display: block;
     text-align: center;
     text-decoration: none;
     list-style-type:none;}
+
+body {margin:0}
+
+
+
+#etusivu-main {text-align:center;}
+
+#etusivu-main img {display:block;
+                  margin:auto;}
+
+#etusivu-main button{background-color:#3F48CC;
+                        color:white;
+                        padding:1rem;}
+
+#etusivu-footer {padding:2rem;}
+
 
 #bgvidi {
     position: fixed;
