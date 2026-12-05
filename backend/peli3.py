@@ -5,7 +5,12 @@ import Oliot
 DBkursori=sqlYhteys.yhteys.cursor()
 #print(dir(Oliot))
 
-
+def sql_otto(kysely):
+    DBkursori.execute(kysely)
+    tulos = DBkursori.fetchall()
+    if DBkursori.rowcount < 1:
+        return None
+    return tulos
 
 def etsi_kayttaja(nykyKayttaja):
     tuhotut_kentat=[]
