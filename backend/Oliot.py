@@ -1,5 +1,4 @@
 import sqlYhteys
-import random
 class Player:
 
     def __init__(self, nimi:str, gameID:int, hp:int, sijainti:str, kenttia_tuhottu:list, rahat:int, haulikot=0,  kentan_tyyppi="Null and void"):
@@ -11,7 +10,6 @@ class Player:
         self.kenttia_tuhottu = kenttia_tuhottu
         self.rahat = rahat
         self.haulikot = haulikot
-        self.tavoite=4
 
     def tulosta_tiedot(self):
         print("")
@@ -25,23 +23,18 @@ class Player:
         print(f"kenttiä_tuhottu: {self.kenttia_tuhottu}")
 
 
-
+    def saa_rahaa(self, money_count):
+        if money_count < 0:
+            self.rahat+=money_count
+            print("Kiitos ostoksesta :DDD")
+        else:
+            self.rahat+=money_count
+            print(f"Massiivista!!!! Sait {money_count} Kruunua :D!")
 
     def saa_haulikko(self, shotgun=1):
         self.haulikot+=shotgun
         print("Löysit kertakäyttöisen haulikon :O")
         print("Kenties tästä voi olla hyötyä myöhemmin")
-
-    def saa_rahaa(self, money_count):
-        if money_count < 0:
-            self.rahat += money_count
-            print("Kiitos ostoksesta :DDD")
-        else:
-            self.rahat += money_count
-            print(f"Massiivista!!!! Sait {money_count} Kruunua :D!")
-            haullikko_chance = random.randint(1, 6)
-            if haullikko_chance == 5:
-                self.saa_haulikko()
 
 
     def kayta_haulikko(self):
@@ -51,34 +44,28 @@ class Player:
         print("Haulikko meni rikki")
 
     def tuhoa_lentoasema(self, icao):
-        yhteys = sqlYhteys.yhteys
-        DBkursori = yhteys.cursor()
         self.kenttia_tuhottu.append(icao)
         print("Tämä lentoasema on nyt vapaa pahuuden voimilta")
-        sql_kysely=f"insert into airport_cleared values({self.gameID}, '{icao}');"
-        DBkursori.execute(sql_kysely)
-        if len(self.kenttia_tuhottu)==self.tavoite:
-            print("Voitit pelin :D")
 
     def meneta_hp(self, hp_lost:int):
         self.hp-=hp_lost
         print(f"{self.nimi} menetti {hp_lost} pistettä polttoainetta")
 
     def saa_hp(self, hp_gained:int):
-        print(self, hp_gained)
-        print(self.hp)
         self.hp+=hp_gained
         print(f"sait {hp_gained} pistettä polttoainetta")
 
     def vaihda_sijaintia(self, icao):
         yhteys = sqlYhteys.yhteys
         DBkursori = yhteys.cursor()
+
         sql_kysely=f"UPDATE game SET location='{icao}' WHERE id={self.gameID};"
         DBkursori.execute(sql_kysely)
         sql_kysely2=f"SELECT location, type FROM game, airport WHERE game.location=airport.ident and game.id={self.gameID};"
         DBkursori.execute(sql_kysely2)
         tulos = DBkursori.fetchall()
-        print(tulos)
+        
+        self.sijainti = icao
         return tulos
 
     def update_stats(self):
@@ -88,12 +75,10 @@ class Player:
         DBkursori.execute(sql_kysely)
 
     def kuole(self):
-        self.hp=0
-        print(f"{self.nimi} Kuoli")
-        self.update_stats()
+        pass
 
     def velkaannu(self):
-        print("kukkarosi paino kävi negatiiviseksi")
+        print("kukkarossi paino kävi negatiiviseksi")
         self.hp=0
 
 
@@ -134,10 +119,10 @@ if testaus:
     player.update_stats()
     player.vaihda_sijaintia("EFHK")
 
-    player.saa_rahaa(-33)
+    player.saa_rahaa(-413)
     player.tulosta_tiedot()
 
-    player.tuhoa_lentoasema("AGGH")
+    player.tuhoa_lentoasema("EFHK")
     player.tulosta_tiedot()
 
     player.velkaannu()
