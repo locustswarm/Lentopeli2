@@ -119,8 +119,7 @@ def pelaajatieto():
     pelaaja = pelaajat_lista[request.remote_addr]
     pelaaja: Oliot.Player
     onko_iso = peli3.sql_otto(f"select type from airport where ident='{pelaaja.sijainti}'")[0][0] == 'large_airport'
-    print(peli3.sql_otto(f"select type from airport where ident='{pelaaja.sijainti}'")[0])
-    print(onko_iso)
+    
     tulos = {
         'nimi': pelaaja.nimi,
         'hp': pelaaja.hp,

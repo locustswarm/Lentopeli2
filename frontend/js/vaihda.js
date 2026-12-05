@@ -53,6 +53,7 @@ async function hae_lentoasemat() {
 }
 
 async function aloitus() {
+    await paivita_pelaajan_tiedot();
     let lentoasemat = await hae_lentoasemat();
     await hae_kartta(lentoasemat);
 }
@@ -95,15 +96,13 @@ async function paivita_tiedot(ident) {
         asematieto.innerHTML = '';
         document.getElementById('lentoasemat').innerHTML = '';
 
-        await paivita_pelaajan_tiedot();
-
         if (!tieto.result.onko_iso) {
             let raha = Math.floor(Math.random() * 80) + 20;
             await fetch(`rahanvaihto?raha=${raha}`, {
                 method: 'POST'
             });
 
-            document.getElementById('pelaajatieto').innerHTML += `<br>Massiivista!!!! Sait ${raha} Kruunua :D!!`;
+            document.getElementById('extrateksti').innerHTML = `<br>Massiivista!!!! Sait ${raha} Kruunua :D!!`;
         }
 
         aloitus();
@@ -113,5 +112,4 @@ async function paivita_tiedot(ident) {
     asematieto.appendChild(peruutus);
 }
 
-paivita_pelaajan_tiedot();
 aloitus();
