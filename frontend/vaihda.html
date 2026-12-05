@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Vaihda</title>
     <script src="js/jquery-4.1.0.min.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/vaihda.js" defer></script>
 </head>
 <header>
     <nav>
@@ -17,7 +17,16 @@
     </nav>
 </header>
 <body>
-<audio autoplay hidden id="audi" src='audio/vaihda.mp3'type='audio/mpeg'></audio>
-<div id="vastausjuttu"></div>
+    <audio autoplay hidden id="audi" src='audio/vaihda.mp3'type='audio/mpeg'></audio>
+    <div id="kartta"></div>
+    <div>
+        <h3 id="maa"></h3>
+        <ul id='lentoasemat'></ul>
+    </div>
+    <ul id='lentoasemat'></ul>
+    <h3>Pelaajan tämänhetkiset tiedot:
+        <div id="pelaajatieto"></div>
+    </h3>
+    <div id="asematieto"></div>
 </body>
 </html>
