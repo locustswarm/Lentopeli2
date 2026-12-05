@@ -136,19 +136,22 @@ body {margin:0}
     display: grid;
     margin: 0;
     justify-content: center;
+    justify-items: center;
 }
 
-#bossi-dialogi p{ background-color: #020233;
+#bossi-dialogi p { 
+    background-color: #020233;
     color:white;
-    border:1px white solid;}
+    border:1px white solid;
+}
 
 #bossi-dialogi p {
     font-size: 1.5rem;
     text-align: center;
     margin: 0;
-    height: 0.5rem;
-    height: 2.5rem;
-    width: 314px;
+    padding: 0.5rem;
+    width: fit-content;
+    height: auto;
 }
 
 .bossfight main {
