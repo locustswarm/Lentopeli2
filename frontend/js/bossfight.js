@@ -63,7 +63,11 @@ function lopputulos(player_action) {
     }
 
     if (bossHp <= 0) {
-        bossdialogi.textContent = 'Tämä lentoasema on nyt vapaa pahuuden voimilta';
+        let raha = Math.floor(Math.random() * 50) + 100;
+        fetch(`rahanvaihto?raha=${raha}`, {
+            method: 'POST'
+        });
+        bossdialogi.innerHTML = `Tämä lentoasema on nyt vapaa pahuuden voimilta!<br>Ansaitset tästä ${raha} kruunua!`;
 
         // muuten ne kaikki menis päälle 1500ms pääst
         let odotusaika = 1500;
