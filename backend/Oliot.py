@@ -83,7 +83,7 @@ class Player:
         DBkursori.execute(sql_kysely)
 
     def kuole(self):
-        pass
+        self.update_stats()
 
     def velkaannu(self):
         print("kukkarossi paino kävi negatiiviseksi")
