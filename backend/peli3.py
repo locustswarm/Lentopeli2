@@ -17,7 +17,7 @@ def etsi_kayttaja(nykyKayttaja):
     sql_kysely1=f"SELECT * FROM game WHERE gamertag='{nykyKayttaja}';"
     DBkursori.execute(sql_kysely1)
     tulos1 = DBkursori.fetchall()
-    sql_kysely2=f"SELECT airport_ident FROM airport_cleared, game where game_id=game.id and game.gamertag='{nykyKayttaja}';"
+    sql_kysely2=f"SELECT airport_ident, large FROM airport_cleared, game where game_id=game.id and game.gamertag='{nykyKayttaja}';"
     DBkursori.execute(sql_kysely2)
     tulos2 = DBkursori.fetchall()
     print("tulos1")

@@ -76,7 +76,8 @@ async function paivita_pelaajan_tiedot() {
                                 Sijainti: ${tieto.result.sijainti}<br>
                                 Kenttiä tuhottu: ${tieto.result.kentat.length}`;
     
-    if (tieto.result.onko_iso && !tieto.result.kentat.includes(tieto.result.sijainti)) {
+    let onko_paihitetty = tieto.result.kentat.some(kentta => kentta[0] === tieto.result.sijainti)
+    if (tieto.result.onko_iso && !onko_paihitetty) {
         window.location.href = 'bossfight.html';
     }
 }
