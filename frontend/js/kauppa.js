@@ -19,7 +19,7 @@ ostaKaupasta.addEventListener('click', function(){
     valikko1.style.display = "none"
     valikko2.style.display = "flex"
     kauppias.src = "./Lentopeli_2_grafiikat/shopp_wizzord_hold_gasol.png"
-    kauppiasDialogi.textContent = "Polttoaineen hinta on 5 kr"
+    kauppiasDialogi.textContent = "Polttoaineen hinta on 10 kr"
     //setTimeout(() => {
         //kauppiasDialogi.textContent = ""
     //}, 3000);
@@ -50,7 +50,7 @@ poistuKaupasta.addEventListener('click', function () {
 
 ostaPolttoainetta.addEventListener('click', async function () {
     try {
-        lähetä_viesti('G_'+ 5)
+        lähetä_viesti('G_'+ 10)
     } catch (e) {
         console.log(e)
     }

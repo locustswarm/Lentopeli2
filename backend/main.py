@@ -183,7 +183,7 @@ def viestimies():
         case "velka.html":
             pass
         case "velka":
-            return jsonify(result="""<div id="kauppias"><img src='Lentopeli_2_grafiikat/shopp_wizzord_calling.png' alt='die,kid'></div>
+            return jsonify(result="""<div id="kauppias"><img src='../Lentopeli_2_grafiikat/shopp_wizzord_calling.png' alt='die,kid'></div>
                                      <audio autoplay hidden src="audio/viikate.mp3" type="audio/mpeg" onended="loppu()"></audio>""")
         case "kokeile_vaihtoa":
             return jsonify(result="MENE_vaihda.html")
