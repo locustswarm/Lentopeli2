@@ -28,7 +28,7 @@ def kirjaudu_ulos():
 @app.route('/voitto_tarkistus')
 def tarkista_voitto():
     pelaaja_id = pelaajat_lista[request.remote_addr].gameID
-    voitto = peli3.sql_otto(f"select count(*) from airport_cleared where game_ID='{pelaaja_id}' and large=1")[0][0] >= 4
+    voitto = peli3.sql_otto(f"select count(*) from airport_cleared where game_ID='{pelaaja_id}' and large=1")[0][0] >= 2
     return jsonify(result=voitto)
 
 # pelaajaa
@@ -183,6 +183,8 @@ def viestimies():
         case "velka.html":
             pass
         case "velka":
+            currentUser = pelaajat_lista[request.remote_addr]
+            currentUser.velkaannu()
             return jsonify(result="""<div id="kauppias"><img src='../Lentopeli_2_grafiikat/shopp_wizzord_calling.png' alt='die,kid'></div>
                                      <audio autoplay hidden src="audio/viikate.mp3" type="audio/mpeg" onended="loppu()"></audio>""")
         case "kokeile_vaihtoa":
